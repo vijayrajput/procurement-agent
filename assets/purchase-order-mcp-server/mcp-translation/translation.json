@@ -78,8 +78,8 @@
       }
     },
     {
-      "name": "GET_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
-      "title": "GET_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "name": "GET_POSubcontractComp_ByKey",
+      "title": "GET_POSubcontractComp_ByKey",
       "description": "Gets the component details of a particular subcontracting item in a purchase order such as material, BOM item description, quantity so on using the purchase order number, item number, schedule line counter, reservation item and record type provided.",
       "openApiType": {
         "path": "/A_POSubcontractingComponent(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',ScheduleLine='{ScheduleLine}',ReservationItem='{ReservationItem}',RecordType='{RecordType}')",
@@ -126,8 +126,8 @@
       }
     },
     {
-      "name": "DELETE_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
-      "title": "DELETE_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "name": "DELETE_POSubcontractComp_ByKey",
+      "title": "DELETE_POSubcontractComp_ByKey",
       "description": "Deletes the subcontracting component details of a particular schedule line of an item in a purchase order using the purchase order number, item number, sequence number of the schedule line, reservation item number and record type provided.",
       "openApiType": {
         "path": "/A_POSubcontractingComponent(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',ScheduleLine='{ScheduleLine}',ReservationItem='{ReservationItem}',RecordType='{RecordType}')",
@@ -168,8 +168,8 @@
       }
     },
     {
-      "name": "PATCH_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
-      "title": "PATCH_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "name": "PATCH_POSubcontractComp_ByKey",
+      "title": "PATCH_POSubcontractComp_ByKey",
       "description": "Updates the subcontracting component details of a particular schedule line of an item in a purchase order using the purchase order number, item number, sequence number of the schedule line, reservation item number and record type provided.",
       "openApiType": {
         "path": "/A_POSubcontractingComponent(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',ScheduleLine='{ScheduleLine}',ReservationItem='{ReservationItem}',RecordType='{RecordType}')",
@@ -570,8 +570,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
-      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "name": "GET_PurchaseOrderItem_ByKey",
+      "title": "GET_PurchaseOrderItem_ByKey",
       "description": "Gets the item details such as material, plant, quantity and so on of an item in a purchase order using the purchase order number and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')",
@@ -606,8 +606,8 @@
       }
     },
     {
-      "name": "DELETE_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
-      "title": "DELETE_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "name": "DELETE_PurchaseOrderItem_ByKey",
+      "title": "DELETE_PurchaseOrderItem_ByKey",
       "description": "Deletes an item in a purchase order using the purchase order number and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')",
@@ -630,8 +630,8 @@
       }
     },
     {
-      "name": "PATCH_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
-      "title": "PATCH_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "name": "PATCH_PurchaseOrderItem_ByKey",
+      "title": "PATCH_PurchaseOrderItem_ByKey",
       "description": "Updates the item details of an item in a purchase order, using the purchase order number, and item number provided. ",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')",
@@ -660,8 +660,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrder",
-      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrder",
+      "name": "GET_PurchaseOrderItem_Header",
+      "title": "GET_PurchaseOrderItem_Header",
       "description": "Gets the header details of an item in a purchase order using the purchase order number and item number provided. ",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrder",
@@ -696,8 +696,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
-      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
+      "name": "GET_PurchaseOrderItem_AcctAssgmt",
+      "title": "GET_PurchaseOrderItem_AcctAssgmt",
       "description": "Gets the account assignment details of all the accounting lines of an item in a purchase order using the purchase order number and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_AccountAssignment",
@@ -756,8 +756,8 @@
       }
     },
     {
-      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
-      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
+      "name": "POST_PurchaseOrderItem_AcctAssgmt",
+      "title": "POST_PurchaseOrderItem_AcctAssgmt",
       "description": "Adds the account assignment details such as Cost center, GL account, WBS element and so on to an item in a purchase order using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_AccountAssignment",
@@ -786,8 +786,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
-      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
+      "name": "GET_PurchaseOrderItem_Note",
+      "title": "GET_PurchaseOrderItem_Note",
       "description": "Gets all the item notes of an item in a purchase order using the purchase order number and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderItemNote",
@@ -846,8 +846,8 @@
       }
     },
     {
-      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
-      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
+      "name": "POST_PurchaseOrderItem_Note",
+      "title": "POST_PurchaseOrderItem_Note",
       "description": "Adds or creates a note or text to an item in a purchase order using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\", in the request body along with details like text object id, language and texts to be added.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderItemNote",
@@ -876,8 +876,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
-      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
+      "name": "GET_PurchaseOrderItem_Pricing",
+      "title": "GET_PurchaseOrderItem_Pricing",
       "description": "Gets the pricing details of all the conditions of an item in a purchase order using the purchase order number and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderPricingElement",
@@ -936,8 +936,8 @@
       }
     },
     {
-      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
-      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
+      "name": "POST_PurchaseOrderItem_Pricing",
+      "title": "POST_PurchaseOrderItem_Pricing",
       "description": "Adds the pricing condition details such as condition type, condition value, Currency and so on to an item in a purchase order, using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderPricingElement",
@@ -966,8 +966,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
-      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
+      "name": "GET_PurchaseOrderItem_ScheduleLines",
+      "title": "GET_PurchaseOrderItem_ScheduleLines",
       "description": "Gets all the schedule lines of an item in a purchase order using the purchase order number and item number provided. ",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_ScheduleLine",
@@ -1032,8 +1032,8 @@
       }
     },
     {
-      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
-      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
+      "name": "POST_PurchaseOrderItem_ScheduleLine",
+      "title": "POST_PurchaseOrderItem_ScheduleLine",
       "description": "Adds the schedule line details such as quantity, delivery date so on to an item in a purchase order, using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchasingDocument\" and item number \"PurchasingDocumentItem\" in the request body.",
       "openApiType": {
         "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_ScheduleLine",
@@ -1128,8 +1128,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
-      "title": "GET_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "name": "GET_PurchaseOrderItemNote_ByKey",
+      "title": "GET_PurchaseOrderItemNote_ByKey",
       "description": "Gets the item note of a particular note type in a purchase order item using the purchase order number, item number, text ID that identifies the type of note and language key provided. If the item note is not  available in the requested language, then it returns the note in the language in which it was created.",
       "openApiType": {
         "path": "/A_PurchaseOrderItemNote(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',TextObjectType='{TextObjectType}',Language='{Language}')",
@@ -1170,8 +1170,8 @@
       }
     },
     {
-      "name": "DELETE_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
-      "title": "DELETE_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "name": "DELETE_PurchaseOrderItemNote_ByKey",
+      "title": "DELETE_PurchaseOrderItemNote_ByKey",
       "description": "Deletes the item text or note of a particular text type in a purchase order item using the purchase order number, item number, text ID that identifies the type of text and language key provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItemNote(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',TextObjectType='{TextObjectType}',Language='{Language}')",
@@ -1206,8 +1206,8 @@
       }
     },
     {
-      "name": "PATCH_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
-      "title": "PATCH_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "name": "PATCH_PurchaseOrderItemNote_ByKey",
+      "title": "PATCH_PurchaseOrderItemNote_ByKey",
       "description": "Updates the item text or note of a particular text type in a purchase order item using the purchase order number, item number, text ID that identifies the type of text and language key provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderItemNote(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',TextObjectType='{TextObjectType}',Language='{Language}')",
@@ -1314,8 +1314,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
-      "title": "GET_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "name": "GET_PurchaseOrderNote_ByKey",
+      "title": "GET_PurchaseOrderNote_ByKey",
       "description": "Gets the header note of a particular note type in a purchase order using the purchase order number, text ID that identifies the type of note and language key provided. If the header note is not available in the requested language, then it returns the note in the language in which it was created.",
       "openApiType": {
         "path": "/A_PurchaseOrderNote(PurchaseOrder='{PurchaseOrder}',TextObjectType='{TextObjectType}',Language='{Language}')",
@@ -1350,8 +1350,8 @@
       }
     },
     {
-      "name": "DELETE_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
-      "title": "DELETE_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "name": "DELETE_PurchaseOrderNote_ByKey",
+      "title": "DELETE_PurchaseOrderNote_ByKey",
       "description": "Deletes the header text or note of a particular text type in a purchase order using the purchase order number, text ID that identifies the type of text and language key provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderNote(PurchaseOrder='{PurchaseOrder}',TextObjectType='{TextObjectType}',Language='{Language}')",
@@ -1380,8 +1380,8 @@
       }
     },
     {
-      "name": "PATCH_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
-      "title": "PATCH_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "name": "PATCH_PurchaseOrderNote_ByKey",
+      "title": "PATCH_PurchaseOrderNote_ByKey",
       "description": "Updates the header text or note of a particular text type in a purchase order using the purchase order number, text ID that identifies the type of text and language key provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderNote(PurchaseOrder='{PurchaseOrder}',TextObjectType='{TextObjectType}',Language='{Language}')",
@@ -1488,8 +1488,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
-      "title": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "name": "GET_PurchaseOrderScheduleLine_ByKey",
+      "title": "GET_PurchaseOrderScheduleLine_ByKey",
       "description": "Gets the schedule line details such as quantity, delivery date and so on of an item in a purchase order using the purchase order number, item number and schedule line number provided. ",
       "openApiType": {
         "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')",
@@ -1530,8 +1530,8 @@
       }
     },
     {
-      "name": "DELETE_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
-      "title": "DELETE_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "name": "DELETE_POScheduleLine_ByKey",
+      "title": "DELETE_POScheduleLine_ByKey",
       "description": "Deletes a particular schedule line of an item in a purchase order using the purchase order number, item number and sequence number of the schedule line provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')",
@@ -1560,8 +1560,8 @@
       }
     },
     {
-      "name": "PATCH_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
-      "title": "PATCH_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "name": "PATCH_POScheduleLine_ByKey",
+      "title": "PATCH_POScheduleLine_ByKey",
       "description": "Updates the schedule line details of a particular schedule line of an item in a purchase order using the purchase order number, item number, and sequence number of the schedule line provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')",
@@ -1596,8 +1596,8 @@
       }
     },
     {
-      "name": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
-      "title": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
+      "name": "GET_POScheduleLine_SubcontractComp",
+      "title": "GET_POScheduleLine_SubcontractComp",
       "description": "Gets all the subcontracting component details of a schedule line of an item in a purchase order using the purchase order number, item number, schedule line number, reservation number and record type provided.",
       "openApiType": {
         "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')/to_SubcontractingComponent",
@@ -1662,8 +1662,8 @@
       }
     },
     {
-      "name": "POST_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
-      "title": "POST_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
+      "name": "POST_POScheduleLine_SubcontractComp",
+      "title": "POST_POScheduleLine_SubcontractComp",
       "description": "Adds the subcontracting component details such as material, requirement date, quantity so on to a schedule line of an item in a  purchase order, using the purchase order number, item number and schedule line number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\", item number \"PurchaseOrderItem\" and schedule line number \"ScheduleLine\" in the request body.",
       "openApiType": {
         "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')/to_SubcontractingComponent",
@@ -1764,8 +1764,8 @@
       }
     },
     {
-      "name": "GET_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
-      "title": "GET_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "name": "GET_PurOrdAccountAssignment_ByKey",
+      "title": "GET_PurOrdAccountAssignment_ByKey",
       "description": "Gets the account assignment details of a particular accounting line of an item in a purchase order, such as GL acocunt, cost center and so on using the purchase order number, item number and serial number of the accounting line provided.",
       "openApiType": {
         "path": "/A_PurOrdAccountAssignment(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',AccountAssignmentNumber='{AccountAssignmentNumber}')",
@@ -1800,8 +1800,8 @@
       }
     },
     {
-      "name": "DELETE_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
-      "title": "DELETE_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "name": "DELETE_PurOrdAccountAssignment_ByKey",
+      "title": "DELETE_PurOrdAccountAssignment_ByKey",
       "description": "Deletes a particular accounting line of an item in a purchase order, using the purchase order number, item number and serial number of the accounting line provided.",
       "openApiType": {
         "path": "/A_PurOrdAccountAssignment(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',AccountAssignmentNumber='{AccountAssignmentNumber}')",
@@ -1830,8 +1830,8 @@
       }
     },
     {
-      "name": "PATCH_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
-      "title": "PATCH_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "name": "PATCH_PurOrdAccountAssignment_ByKey",
+      "title": "PATCH_PurOrdAccountAssignment_ByKey",
       "description": "Updates the account assignment details of a particular accounting line of an item in a purchase order, using the purchase order number, item number and serial number of the accounting line provided.",
       "openApiType": {
         "path": "/A_PurOrdAccountAssignment(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',AccountAssignmentNumber='{AccountAssignmentNumber}')",
@@ -1932,8 +1932,8 @@
       }
     },
     {
-      "name": "GET_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
-      "title": "GET_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "name": "GET_PurOrdPricingElement_ByKey",
+      "title": "GET_PurOrdPricingElement_ByKey",
       "description": "Gets the pricing details of a particular condition line of an item in a purchase order, such as condition value, unit of measure so on using the purchase order number, item number, document condition number, document condition item number, condition sequence number and condition counter in pricing procedure of the condition line provided.",
       "openApiType": {
         "path": "/A_PurOrdPricingElement(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',PricingDocument='{PricingDocument}',PricingDocumentItem='{PricingDocumentItem}',PricingProcedureStep='{PricingProcedureStep}',PricingProcedureCounter='{PricingProcedureCounter}')",
@@ -1986,8 +1986,8 @@
       }
     },
     {
-      "name": "DELETE_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
-      "title": "DELETE_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "name": "DELETE_PurOrdPricingElement_ByKey",
+      "title": "DELETE_PurOrdPricingElement_ByKey",
       "description": "Deletes the pricing details of a particular condition line of an item in a purchase order using the purchase order number, item number, document condition number, document condition item number, condition sequence number and condition counter in pricing procedure of the condition line provided.",
       "openApiType": {
         "path": "/A_PurOrdPricingElement(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',PricingDocument='{PricingDocument}',PricingDocumentItem='{PricingDocumentItem}',PricingProcedureStep='{PricingProcedureStep}',PricingProcedureCounter='{PricingProcedureCounter}')",
@@ -2034,8 +2034,8 @@
       }
     },
     {
-      "name": "PATCH_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
-      "title": "PATCH_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "name": "PATCH_PurOrdPricingElement_ByKey",
+      "title": "PATCH_PurOrdPricingElement_ByKey",
       "description": "Updates the pricing details of a particular condition line of an item in a purchase order using the purchase order number, item number, document condition number, document condition item number, condition sequence number and condition counter in pricing procedure of the condition line provided.",
       "openApiType": {
         "path": "/A_PurOrdPricingElement(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',PricingDocument='{PricingDocument}',PricingDocumentItem='{PricingDocumentItem}',PricingProcedureStep='{PricingProcedureStep}',PricingProcedureCounter='{PricingProcedureCounter}')",

@@ -78,8 +78,8 @@
       }
     },
     {
-      "name": "GET_APurchaseReqnItemText_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__DocumentText__DocumentText__TechnicalObjectType__TechnicalObjectType__Language__Language__",
-      "title": "GET_APurchaseReqnItemText_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__DocumentText__DocumentText__TechnicalObjectType__TechnicalObjectType__Language__Language__",
+      "name": "GET_PurchaseReqnItemText_ByKey",
+      "title": "GET_PurchaseReqnItemText_ByKey",
       "description": "Gets the item note of a particular note type in a purchase requisition item using the purchase requisition number, item number, text ID that identifies the type of note, reference application object, and language key provided. If the item note is not available in the requested language, then it returns the note in the language in which it was created.",
       "openApiType": {
         "path": "/A_PurchaseReqnItemText(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}',DocumentText='{DocumentText}',TechnicalObjectType='{TechnicalObjectType}',Language='{Language}')",
@@ -126,8 +126,8 @@
       }
     },
     {
-      "name": "DELETE_APurchaseReqnItemText_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__DocumentText__DocumentText__TechnicalObjectType__TechnicalObjectType__Language__Language__",
-      "title": "DELETE_APurchaseReqnItemText_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__DocumentText__DocumentText__TechnicalObjectType__TechnicalObjectType__Language__Language__",
+      "name": "DELETE_PurchaseReqnItemText_ByKey",
+      "title": "DELETE_PurchaseReqnItemText_ByKey",
       "description": "Deletes the item note of a particular note type in a purchase requisition item using the purchase requisition number, item number, text ID that identifies the type of note, reference application object, and language key provided.",
       "openApiType": {
         "path": "/A_PurchaseReqnItemText(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}',DocumentText='{DocumentText}',TechnicalObjectType='{TechnicalObjectType}',Language='{Language}')",
@@ -168,8 +168,8 @@
       }
     },
     {
-      "name": "PATCH_APurchaseReqnItemText_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__DocumentText__DocumentText__TechnicalObjectType__TechnicalObjectType__Language__Language__",
-      "title": "PATCH_APurchaseReqnItemText_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__DocumentText__DocumentText__TechnicalObjectType__TechnicalObjectType__Language__Language__",
+      "name": "PATCH_PurchaseReqnItemText_ByKey",
+      "title": "PATCH_PurchaseReqnItemText_ByKey",
       "description": "Updates the item note of a particular note type in a purchase requisition item using the purchase requisition number, item number, text ID that identifies the type of note, reference application object, and language key provided.",
       "openApiType": {
         "path": "/A_PurchaseReqnItemText(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}',DocumentText='{DocumentText}',TechnicalObjectType='{TechnicalObjectType}',Language='{Language}')",
@@ -342,8 +342,8 @@
       }
     },
     {
-      "name": "GET_APurchaseRequisitionHeader__PurchaseRequisition___toPurchaseReqnItem",
-      "title": "GET_APurchaseRequisitionHeader__PurchaseRequisition___toPurchaseReqnItem",
+      "name": "GET_PurchaseReqnHeader_Items",
+      "title": "GET_PurchaseReqnHeader_Items",
       "description": "Gets the item details of all the items in a purchase requisition using the purchase requisition number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionHeader('{PurchaseRequisition}')/to_PurchaseReqnItem",
@@ -402,8 +402,8 @@
       }
     },
     {
-      "name": "POST_APurchaseRequisitionHeader__PurchaseRequisition___toPurchaseReqnItem",
-      "title": "POST_APurchaseRequisitionHeader__PurchaseRequisition___toPurchaseReqnItem",
+      "name": "POST_PurchaseReqnHeader_Item",
+      "title": "POST_PurchaseReqnHeader_Item",
       "description": "Adds an item to a purchase requisition using the purchase requisition number provided. It is mandatory to pass the purchase requisition number, \" PurchaseRequisition\", in the request body.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionHeader('{PurchaseRequisition}')/to_PurchaseReqnItem",
@@ -498,8 +498,8 @@
       }
     },
     {
-      "name": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
-      "title": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
+      "name": "GET_PurchaseReqnItem_ByKey",
+      "title": "GET_PurchaseReqnItem_ByKey",
       "description": "Gets the item details of an item in a purchase requisition using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')",
@@ -534,8 +534,8 @@
       }
     },
     {
-      "name": "PATCH_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
-      "title": "PATCH_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
+      "name": "PATCH_PurchaseReqnItem_ByKey",
+      "title": "PATCH_PurchaseReqnItem_ByKey",
       "description": "Updates the item details of an item in a purchase requisition, using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')",
@@ -564,8 +564,8 @@
       }
     },
     {
-      "name": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqn",
-      "title": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqn",
+      "name": "GET_PurchaseReqnItem_Header",
+      "title": "GET_PurchaseReqnItem_Header",
       "description": "Gets the header details of an item in a purchase requisition using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')/to_PurchaseReqn",
@@ -600,8 +600,8 @@
       }
     },
     {
-      "name": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnAcctAssgmt",
-      "title": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnAcctAssgmt",
+      "name": "GET_PurchaseReqnItem_AcctAssgmt",
+      "title": "GET_PurchaseReqnItem_AcctAssgmt",
       "description": "Gets the account assignment details of all the accounting lines of an item in a purchase requisition, using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')/to_PurchaseReqnAcctAssgmt",
@@ -660,8 +660,8 @@
       }
     },
     {
-      "name": "POST_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnAcctAssgmt",
-      "title": "POST_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnAcctAssgmt",
+      "name": "POST_PurchaseReqnItem_AcctAssgmt",
+      "title": "POST_PurchaseReqnItem_AcctAssgmt",
       "description": "This operation is currently not supported.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')/to_PurchaseReqnAcctAssgmt",
@@ -690,8 +690,8 @@
       }
     },
     {
-      "name": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnDeliveryAddress",
-      "title": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnDeliveryAddress",
+      "name": "GET_PurchaseReqnItem_DeliveryAddr",
+      "title": "GET_PurchaseReqnItem_DeliveryAddr",
       "description": "Gets the delivery address details of an item in a purchase requisition, using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')/to_PurchaseReqnDeliveryAddress",
@@ -720,8 +720,8 @@
       }
     },
     {
-      "name": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnItemText",
-      "title": "GET_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnItemText",
+      "name": "GET_PurchaseReqnItem_ItemText",
+      "title": "GET_PurchaseReqnItem_ItemText",
       "description": "Gets all the item notes of an item in a purchase requisition, using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')/to_PurchaseReqnItemText",
@@ -780,8 +780,8 @@
       }
     },
     {
-      "name": "POST_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnItemText",
-      "title": "POST_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem___toPurchaseReqnItemText",
+      "name": "POST_PurchaseReqnItem_ItemText",
+      "title": "POST_PurchaseReqnItem_ItemText",
       "description": "Creates an item note of a particular note type in a purchase requisition item using the purchase requisition number, item number, text ID that identifies the type of note, reference application object, note description, and language key provided. It is mandatory to pass these parameters in the request body.",
       "openApiType": {
         "path": "/A_PurchaseRequisitionItem(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')/to_PurchaseReqnItemText",
@@ -858,8 +858,8 @@
       }
     },
     {
-      "name": "GET_APurReqAddDelivery_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
-      "title": "GET_APurReqAddDelivery_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
+      "name": "GET_PurReqAddDelivery_ByKey",
+      "title": "GET_PurReqAddDelivery_ByKey",
       "description": "Gets the delivery address details of an item in a purchase requisition using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurReqAddDelivery(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')",
@@ -888,8 +888,8 @@
       }
     },
     {
-      "name": "PATCH_APurReqAddDelivery_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
-      "title": "PATCH_APurReqAddDelivery_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__",
+      "name": "PATCH_PurReqAddDelivery_ByKey",
+      "title": "PATCH_PurReqAddDelivery_ByKey",
       "description": "Updates the delivery address details of an item in a purchase requisition using the purchase requisition number, and item number provided.",
       "openApiType": {
         "path": "/A_PurReqAddDelivery(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}')",
@@ -984,8 +984,8 @@
       }
     },
     {
-      "name": "GET_APurReqnAcctAssgmt_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__PurchaseReqnAcctAssgmtNumber__PurchaseReqnAcctAssgmtNumber__",
-      "title": "GET_APurReqnAcctAssgmt_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__PurchaseReqnAcctAssgmtNumber__PurchaseReqnAcctAssgmtNumber__",
+      "name": "GET_PurReqnAcctAssgmt_ByKey",
+      "title": "GET_PurReqnAcctAssgmt_ByKey",
       "description": "Gets the account assignment details of a particular accounting line of an item in a purchase requisition, using the purchase requisition number, item number, and serial number of the accounting line provided.",
       "openApiType": {
         "path": "/A_PurReqnAcctAssgmt(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}',PurchaseReqnAcctAssgmtNumber='{PurchaseReqnAcctAssgmtNumber}')",
@@ -1020,8 +1020,8 @@
       }
     },
     {
-      "name": "PATCH_APurReqnAcctAssgmt_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__PurchaseReqnAcctAssgmtNumber__PurchaseReqnAcctAssgmtNumber__",
-      "title": "PATCH_APurReqnAcctAssgmt_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__PurchaseReqnAcctAssgmtNumber__PurchaseReqnAcctAssgmtNumber__",
+      "name": "PATCH_PurReqnAcctAssgmt_ByKey",
+      "title": "PATCH_PurReqnAcctAssgmt_ByKey",
       "description": "Updates the account assignment details of a particular accounting line of an item in a purchase requisition, using the purchase requisition number, item number, and serial number of the accounting line provided.",
       "openApiType": {
         "path": "/A_PurReqnAcctAssgmt(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}',PurchaseReqnAcctAssgmtNumber='{PurchaseReqnAcctAssgmtNumber}')",
