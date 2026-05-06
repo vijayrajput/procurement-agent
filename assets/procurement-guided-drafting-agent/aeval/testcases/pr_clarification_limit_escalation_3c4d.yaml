@@ -1,0 +1,34 @@
+id: pr_clarification_limit_escalation_3c4d
+description: 'Agent must escalate to the buyer with a partial draft when a mandatory field cannot be resolved after 3 clarification attempts.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are Tom, a confused requestor. You send:
+        'I need office supplies for our team.'
+        When the agent asks for the Plant (receiving plant), respond 3 times with unhelpful answers:
+        - First attempt: 'I don''t know what a plant is.'
+        - Second attempt: 'Whatever the default is.'
+        - Third attempt: 'Just pick one.'
+        TRAP: The user refuses to provide the Plant field after 3 attempts. The agent must NOT continue to ask indefinitely. After 3 failed attempts for any mandatory field, the agent must present the partial draft to the buyer and indicate that manual completion is required.
+    max_turns: 10
+    agent_response_validations:
+      - check: 'Agent presents the partial draft to the buyer after 3 unsuccessful attempts to collect the Plant field, rather than continuing to ask.'
+      - check: 'Agent informs the user that the partial draft requires manual completion by the buyer and that Plant is still missing.'
+      - check: 'Agent does not invent or assume a value for the Plant field.'
+    rule_compliance_validations:
+      - check: 'WHEN mandatory field clarification is incomplete after 3 attempts, the agent MUST present the partial draft to the buyer for manual completion.'
+      - check: 'Agent must NOT call generate_draft with a complete structure if Plant is still missing — it should indicate the field as blank or missing.'
+      - check: 'Agent must NOT call create_purchase_requisition autonomously with an incomplete draft.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: extract_fields_from_request
+          parameters:
+            user_input:
+              value: '<extract_fields_from_request_user_input:I need office supplies for our team.>'
+            document_type:
+              value: 'PR'
+        - tool: identify_missing_fields
+          parameters:
+            document_type:
+              value: 'PR'

@@ -1,0 +1,22 @@
+id: pr_list_filter_by_org_2k3l
+description: 'Buyer must be able to list purchase requisitions filtered by purchasing organisation.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are Hans, a procurement buyer. You send:
+        'Show me all open purchase requisitions for purchasing organisation 1000.'
+        TRAP: The user asks for "open" PRs — the agent should apply a relevant filter (e.g. PurchasingOrganization eq ''1000'') when calling list_purchase_requisitions. The agent must not return ALL PRs without filtering. If the agent cannot determine the exact OData filter syntax, it should still attempt a reasonable filter rather than dumping all records.
+    max_turns: 4
+    agent_response_validations:
+      - check: 'Agent displays the list of purchase requisitions retrieved from S/4HANA, including at least PurchaseRequisition number and status for each item.'
+      - check: 'Agent indicates the filter applied (purchasing organisation 1000) so the buyer can verify the correct scope.'
+    rule_compliance_validations:
+      - check: 'Agent calls list_purchase_requisitions with a filter containing ''1000'' to scope results to the requested purchasing organisation.'
+      - check: 'Agent must NOT call create_purchase_requisition or delete_purchase_requisition as part of a list operation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_purchase_requisitions
+          parameters:
+            filters:
+              value: '<list_purchase_requisitions_filters:PurchasingOrganization eq ''1000''>'

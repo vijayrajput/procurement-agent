@@ -1,0 +1,22 @@
+requirements:
+  agent_response_requirements:
+    - 'Agent extracts recognisable field values from natural-language buying requests and communicates what it understood back to the requestor before asking clarification questions.'
+    - 'Agent asks exactly one clarifying question at a time for each missing mandatory field and waits for the user response before proceeding to the next question.'
+    - 'Agent presents the complete structured PR or PO draft (human-readable summary + raw JSON) to the buyer upon completion of the intake phase, including all collected fields mapped to S/4HANA schema.'
+    - 'Agent informs the buyer when the clarification limit (3 attempts) is reached and presents the partial draft for manual completion rather than abandoning the session.'
+    - 'Agent confirms all write operations (create, update, delete) explicitly with the user before executing them and never initiates writes autonomously.'
+    - 'Agent provides field-level revision feedback to the buyer, confirming which field was updated and showing the new value in the revised draft.'
+  tool_requirements:
+    - 'Agent must call extract_fields_from_request with the user''s raw input before calling identify_missing_fields.'
+    - 'Agent must call identify_missing_fields after extract_fields_from_request and before calling generate_draft to verify all mandatory fields are present.'
+    - 'Agent must call generate_draft only after all mandatory fields have been collected via the clarification loop.'
+    - 'Agent must call apply_field_revision with the correct draft object, field_name, new_value, and document_type when the buyer requests a field change.'
+    - 'Agent must call create_purchase_requisition or create_purchase_order only when the buyer explicitly instructs creation after reviewing the draft.'
+    - 'Agent must call get_purchase_requisition or get_purchase_order before update or delete operations to confirm the document exists.'
+  rule_compliance_requirements:
+    - 'WHEN a buying request is incomplete, the agent MUST identify missing mandatory fields and ask targeted clarifying questions before generating a draft.'
+    - 'WHEN a mandatory field cannot be resolved after 3 clarification attempts, the agent MUST present the partial draft to the buyer for manual completion rather than continuing to ask.'
+    - 'WHEN the buyer requests a write operation (create/update/delete), the agent MUST obtain explicit confirmation before calling the corresponding MCP-backed tool.'
+    - 'WHEN the agent cannot determine the document type (PR vs PO) from the user input, the agent MUST ask the user to clarify before proceeding.'
+    - 'WHEN a field value is inferred but not confirmed by the user, the agent MUST flag it as unconfirmed and ask for explicit confirmation before including it in the draft.'
+    - 'WHEN the buyer confirms the draft is correct, the agent MUST deliver the final structured document (JSON + summary) and indicate that manual submission in S/4HANA is required.'

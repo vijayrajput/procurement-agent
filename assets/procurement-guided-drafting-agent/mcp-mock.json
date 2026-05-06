@@ -1,0 +1,541 @@
+{
+  "servers": {
+    "purchase-requisition": {
+      "mcp_server_name": "sap.mcp/purchase_requisition",
+      "description": "MCP server for the purchase_requisition service.",
+      "tools": {
+        "GET_APurchaseRequisitionHeader": {
+          "description": "Gets the header details of all the purchase requisitions in the system.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "skip": {"type": "string", "description": "Skip the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "orderby": {"type": "string", "description": "Order items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseRequisition": "0010000001",
+                "PurchaseRequisitionType": "NB",
+                "SourceDetermination": false,
+                "PurReqnCreationDateTime": "/Date(1746489600000)/",
+                "PurchaseRequisitionStatus": "I",
+                "PurchasingOrganization": "1000",
+                "PurchasingGroup": "001",
+                "CompanyCode": "1000",
+                "Language": "EN"
+              },
+              {
+                "PurchaseRequisition": "0010000002",
+                "PurchaseRequisitionType": "NB",
+                "SourceDetermination": false,
+                "PurReqnCreationDateTime": "/Date(1746576000000)/",
+                "PurchaseRequisitionStatus": "B",
+                "PurchasingOrganization": "1000",
+                "PurchasingGroup": "001",
+                "CompanyCode": "1000",
+                "Language": "EN"
+              }
+            ]
+          }
+        },
+        "POST_APurchaseRequisitionHeader": {
+          "description": "Creates a purchase requisition with one or more items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "body": {"type": "string", "description": "New entity (JSON body with PR header and items)"}
+            },
+            "required": ["body"]
+          },
+          "mock_response": {
+            "PurchaseRequisition": "0010000099",
+            "PurchaseRequisitionType": "NB",
+            "SourceDetermination": false,
+            "PurReqnCreationDateTime": "/Date(1746489600000)/",
+            "PurchaseRequisitionStatus": "I",
+            "PurchasingOrganization": "1000",
+            "PurchasingGroup": "001",
+            "CompanyCode": "1000",
+            "Language": "EN",
+            "to_PurchaseReqnItem": {
+              "results": [
+                {
+                  "PurchaseRequisition": "0010000099",
+                  "PurchaseRequisitionItem": "00010",
+                  "PurchaseRequisitionItemText": "Ergonomic office chairs",
+                  "Plant": "1010",
+                  "RequestedQuantity": "5",
+                  "BaseUnit": "EA",
+                  "DeliveryDate": "/Date(1751241600000)/",
+                  "PurchasingOrganization": "1000",
+                  "CompanyCode": "1000",
+                  "AccountAssignmentCategory": "K"
+                }
+              ]
+            }
+          }
+        },
+        "GET_APurchaseRequisitionHeader__PurchaseRequisition__": {
+          "description": "Gets the header details of a purchase requisition using the purchase requisition number provided.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase Requisition Number"},
+              "select": {"type": "string", "description": "Select properties to be returned"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": ["purchaserequisition"]
+          },
+          "mock_response": {
+            "PurchaseRequisition": "0010000001",
+            "PurchaseRequisitionType": "NB",
+            "SourceDetermination": false,
+            "PurReqnCreationDateTime": "/Date(1746489600000)/",
+            "PurchaseRequisitionStatus": "I",
+            "PurchasingOrganization": "1000",
+            "PurchasingGroup": "001",
+            "CompanyCode": "1000",
+            "Language": "EN",
+            "to_PurchaseReqnItem": {
+              "results": [
+                {
+                  "PurchaseRequisition": "0010000001",
+                  "PurchaseRequisitionItem": "00010",
+                  "PurchaseRequisitionItemText": "Laptop computers for Berlin office",
+                  "Plant": "1010",
+                  "RequestedQuantity": "10",
+                  "BaseUnit": "EA",
+                  "DeliveryDate": "/Date(1751241600000)/",
+                  "PurchasingOrganization": "1000",
+                  "CompanyCode": "1000",
+                  "AccountAssignmentCategory": "K",
+                  "CostCenter": "CC-1000",
+                  "GLAccount": "400000"
+                }
+              ]
+            }
+          }
+        },
+        "PATCH_APurchaseRequisitionHeader__PurchaseRequisition__": {
+          "description": "Updates the header details of a purchase requisition.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase Requisition Number"},
+              "body": {"type": "string", "description": "New property values (JSON body)"}
+            },
+            "required": ["purchaserequisition", "body"]
+          },
+          "mock_response": {}
+        },
+        "GET_APurchaseRequisitionItem": {
+          "description": "Gets the item details of all the items in all purchase requisitions.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "skip": {"type": "string", "description": "Skip the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "orderby": {"type": "string", "description": "Order items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseRequisition": "0010000001",
+                "PurchaseRequisitionItem": "00010",
+                "PurchaseRequisitionItemText": "Laptop computers for Berlin office",
+                "Plant": "1010",
+                "RequestedQuantity": "10",
+                "BaseUnit": "EA",
+                "DeliveryDate": "/Date(1751241600000)/",
+                "PurchasingOrganization": "1000",
+                "CompanyCode": "1000",
+                "AccountAssignmentCategory": "K"
+              },
+              {
+                "PurchaseRequisition": "0010000002",
+                "PurchaseRequisitionItem": "00010",
+                "PurchaseRequisitionItemText": "Ergonomic office chairs Munich",
+                "Plant": "1020",
+                "RequestedQuantity": "5",
+                "BaseUnit": "EA",
+                "DeliveryDate": "/Date(1751328000000)/",
+                "PurchasingOrganization": "1000",
+                "CompanyCode": "1000",
+                "AccountAssignmentCategory": "K"
+              }
+            ]
+          }
+        },
+        "PATCH_APurchaseRequisitionItem_PurchaseRequisition__PurchaseRequisition__PurchaseRequisitionItem__PurchaseRequisitionItem__": {
+          "description": "Updates the item details of an item in a purchase requisition.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase Requisition Number"},
+              "purchaserequisitionitem": {"type": "string", "description": "Item number of purchase requisition"},
+              "body": {"type": "string", "description": "New property values (JSON body)"}
+            },
+            "required": ["purchaserequisition", "purchaserequisitionitem", "body"]
+          },
+          "mock_response": {}
+        },
+        "POST_DiscardFromPurchasing": {
+          "description": "Transitions external processing status of purchase requisition items and discards them from purchasing.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase Requisition Number (enclosed in single quotes)"},
+              "purchaserequisitionitem": {"type": "string", "description": "Item number (use '00000' for all items)"}
+            },
+            "required": ["purchaserequisition"]
+          },
+          "mock_response": {
+            "value": []
+          }
+        },
+        "GET_APurReqnAcctAssgmt": {
+          "description": "Gets the account assignment details of all accounting lines in all purchase requisitions.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseRequisition": "0010000001",
+                "PurchaseRequisitionItem": "00010",
+                "PurchaseReqnAcctAssgmtNumber": "01",
+                "AccountAssignmentCategory": "K",
+                "CostCenter": "CC-1000",
+                "GLAccount": "400000",
+                "CompanyCode": "1000",
+                "Quantity": "10",
+                "BaseUnit": "EA"
+              }
+            ]
+          }
+        },
+        "GET_Validate": {
+          "description": "Performs validation checks on a purchase requisition and returns errors if any.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase Requisition Number (enclosed in single quotes)"}
+            },
+            "required": ["purchaserequisition"]
+          },
+          "mock_response": {
+            "value": []
+          }
+        }
+      }
+    },
+    "purchase-order": {
+      "mcp_server_name": "sap.mcp/purchase_order",
+      "description": "MCP server for the purchase_order service.",
+      "tools": {
+        "GET_APurchaseOrder": {
+          "description": "Gets the header details of all the purchase orders in the system.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "skip": {"type": "string", "description": "Skip the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "orderby": {"type": "string", "description": "Order items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseOrder": "4500000001",
+                "PurchaseOrderType": "NB",
+                "Supplier": "SUPP-1001",
+                "PurchasingOrganization": "1000",
+                "PurchasingGroup": "001",
+                "CompanyCode": "1000",
+                "DocumentCurrency": "EUR",
+                "ExchangeRate": "1.00",
+                "CreationDate": "/Date(1746489600000)/",
+                "PurchaseOrderDate": "/Date(1746489600000)/",
+                "Language": "EN",
+                "PurchaseOrderStatus": "A"
+              },
+              {
+                "PurchaseOrder": "4500000002",
+                "PurchaseOrderType": "NB",
+                "Supplier": "SUPP-2002",
+                "PurchasingOrganization": "1000",
+                "PurchasingGroup": "001",
+                "CompanyCode": "1000",
+                "DocumentCurrency": "USD",
+                "ExchangeRate": "1.08",
+                "CreationDate": "/Date(1746576000000)/",
+                "PurchaseOrderDate": "/Date(1746576000000)/",
+                "Language": "EN",
+                "PurchaseOrderStatus": "B"
+              }
+            ]
+          }
+        },
+        "POST_APurchaseOrder": {
+          "description": "Creates a new purchase order with the header and item details passed in the request body.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "body": {"type": "string", "description": "New entity (JSON body with PO header and items)"}
+            },
+            "required": ["body"]
+          },
+          "mock_response": {
+            "PurchaseOrder": "4500000099",
+            "PurchaseOrderType": "NB",
+            "Supplier": "SUPP-1001",
+            "PurchasingOrganization": "1000",
+            "PurchasingGroup": "001",
+            "CompanyCode": "1000",
+            "DocumentCurrency": "EUR",
+            "ExchangeRate": "1.00",
+            "CreationDate": "/Date(1746489600000)/",
+            "PurchaseOrderDate": "/Date(1746489600000)/",
+            "Language": "EN",
+            "to_PurchaseOrderItem": {
+              "results": [
+                {
+                  "PurchaseOrder": "4500000099",
+                  "PurchaseOrderItem": "00010",
+                  "Material": "CHAIR-ERGO-001",
+                  "Plant": "1020",
+                  "OrderQuantity": "5",
+                  "OrderPriceUnit": "EA",
+                  "NetPriceAmount": "450.00",
+                  "DocumentCurrency": "EUR"
+                }
+              ]
+            }
+          }
+        },
+        "GET_APurchaseOrder__PurchaseOrder__": {
+          "description": "Gets the header details of a purchase order using the purchase order number provided.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaseorder": {"type": "string", "description": "Purchase Order Number"},
+              "select": {"type": "string", "description": "Select properties to be returned"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": ["purchaseorder"]
+          },
+          "mock_response": {
+            "PurchaseOrder": "4500000001",
+            "PurchaseOrderType": "NB",
+            "Supplier": "SUPP-1001",
+            "PurchasingOrganization": "1000",
+            "PurchasingGroup": "001",
+            "CompanyCode": "1000",
+            "DocumentCurrency": "EUR",
+            "ExchangeRate": "1.00",
+            "CreationDate": "/Date(1746489600000)/",
+            "PurchaseOrderDate": "/Date(1746489600000)/",
+            "Language": "EN",
+            "to_PurchaseOrderItem": {
+              "results": [
+                {
+                  "PurchaseOrder": "4500000001",
+                  "PurchaseOrderItem": "00010",
+                  "Material": "LAPTOP-THINKPAD-X1",
+                  "Plant": "1010",
+                  "OrderQuantity": "10",
+                  "OrderPriceUnit": "EA",
+                  "NetPriceAmount": "1200.00",
+                  "DocumentCurrency": "EUR",
+                  "to_ScheduleLine": {
+                    "results": [
+                      {
+                        "PurchasingDocument": "4500000001",
+                        "PurchasingDocumentItem": "00010",
+                        "ScheduleLine": "0001",
+                        "DeliveryDate": "/Date(1751241600000)/",
+                        "ScheduleLineDeliveryDate": "/Date(1751241600000)/",
+                        "OrderQuantity": "10"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "DELETE_APurchaseOrder__PurchaseOrder__": {
+          "description": "Deletes the purchase order details.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaseorder": {"type": "string", "description": "Purchase Order Number"}
+            },
+            "required": ["purchaseorder"]
+          },
+          "mock_response": {}
+        },
+        "PATCH_APurchaseOrder__PurchaseOrder__": {
+          "description": "Updates the header details of a purchase order.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaseorder": {"type": "string", "description": "Purchase Order Number"},
+              "body": {"type": "string", "description": "New property values (JSON body)"}
+            },
+            "required": ["purchaseorder", "body"]
+          },
+          "mock_response": {}
+        },
+        "GET_APurchaseOrderItem": {
+          "description": "Gets the item details of all the items in all purchase orders.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"},
+              "expand": {"type": "string", "description": "Expand related entities"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseOrder": "4500000001",
+                "PurchaseOrderItem": "00010",
+                "Material": "LAPTOP-THINKPAD-X1",
+                "Plant": "1010",
+                "OrderQuantity": "10",
+                "OrderPriceUnit": "EA",
+                "NetPriceAmount": "1200.00",
+                "DocumentCurrency": "EUR"
+              },
+              {
+                "PurchaseOrder": "4500000002",
+                "PurchaseOrderItem": "00010",
+                "Material": "CHAIR-ERGO-001",
+                "Plant": "1020",
+                "OrderQuantity": "5",
+                "OrderPriceUnit": "EA",
+                "NetPriceAmount": "450.00",
+                "DocumentCurrency": "USD"
+              }
+            ]
+          }
+        },
+        "PATCH_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__": {
+          "description": "Updates the item details of an item in a purchase order.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaseorder": {"type": "string", "description": "Purchase Order Number"},
+              "purchaseorderitem": {"type": "string", "description": "Item Number of Purchase Order"},
+              "body": {"type": "string", "description": "New property values (JSON body)"}
+            },
+            "required": ["purchaseorder", "purchaseorderitem", "body"]
+          },
+          "mock_response": {}
+        },
+        "DELETE_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__": {
+          "description": "Deletes an item in a purchase order.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaseorder": {"type": "string", "description": "Purchase Order Number"},
+              "purchaseorderitem": {"type": "string", "description": "Item Number of Purchase Order"}
+            },
+            "required": ["purchaseorder", "purchaseorderitem"]
+          },
+          "mock_response": {}
+        },
+        "GET_APurchaseOrderScheduleLine": {
+          "description": "Gets the schedule line details of all items in all purchase orders.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchasingDocument": "4500000001",
+                "PurchasingDocumentItem": "00010",
+                "ScheduleLine": "0001",
+                "DeliveryDate": "/Date(1751241600000)/",
+                "ScheduleLineDeliveryDate": "/Date(1751241600000)/",
+                "OrderQuantity": "10",
+                "ScheduledQuantity": "10"
+              }
+            ]
+          }
+        },
+        "GET_APurOrdAccountAssignment": {
+          "description": "Gets the account assignment details of all accounting lines in all purchase orders.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": {"type": "string", "description": "Show only the first n items"},
+              "filter": {"type": "string", "description": "Filter items by property values"},
+              "select": {"type": "string", "description": "Select properties to be returned"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseOrder": "4500000001",
+                "PurchaseOrderItem": "00010",
+                "AccountAssignmentNumber": "01",
+                "CostCenter": "CC-1000",
+                "GLAccount": "400000",
+                "CompanyCode": "1000",
+                "Quantity": "10",
+                "BaseUnit": "EA"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "procurement-guided-drafting-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 2,
+    "total_tools": 19,
+    "generated_from": [
+      "assets/purchase-requisition-mcp-server/mcp-translation/translation.json",
+      "assets/purchase-order-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-05-06"
+  }
+}

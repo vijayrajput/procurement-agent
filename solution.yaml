@@ -1,0 +1,15 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: procurement-guided-drafting-agent
+  version: 1.0.0
+  description: >
+    AI agent that converts incomplete or ambiguous buying requests into structured
+    purchase requisitions and purchase orders via a two-persona conversational workflow,
+    using SAP S/4HANA Cloud Public Edition standard APIs.
+
+assets:
+  - ref: ./assets/procurement-guided-drafting-agent/asset.yaml
+  - ref: ./assets/purchase-requisition-mcp-server/asset.yaml
+  - ref: ./assets/purchase-order-mcp-server/asset.yaml

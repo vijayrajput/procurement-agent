@@ -1,0 +1,2145 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_PURCHASEORDER_PROCESS_SRV:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "sap.mcp/purchase_order",
+    "title": "purchase_order",
+    "version": "1.0.0",
+    "description": "MCP server for the purchase_order service."
+  },
+  "tools": [
+    {
+      "name": "GET_APOSubcontractingComponent",
+      "title": "GET_APOSubcontractingComponent",
+      "description": "Gets the component details of all the subcontracting items, in all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_POSubcontractingComponent",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APOSubcontractingComponent",
+      "title": "POST_APOSubcontractingComponent",
+      "description": "Adds a subcontracting component line to an item in a purchase order. It is mandatory to provide the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body. ",
+      "openApiType": {
+        "path": "/A_POSubcontractingComponent",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "title": "GET_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "description": "Gets the component details of a particular subcontracting item in a purchase order such as material, BOM item description, quantity so on using the purchase order number, item number, schedule line counter, reservation item and record type provided.",
+      "openApiType": {
+        "path": "/A_POSubcontractingComponent(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',ScheduleLine='{ScheduleLine}',ReservationItem='{ReservationItem}',RecordType='{RecordType}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Purchasing Document Item",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          },
+          {
+            "name": "ReservationItem",
+            "description": "Reservation Item",
+            "in": "path",
+            "newParameterName": "reservationitem"
+          },
+          {
+            "name": "RecordType",
+            "description": "Reservation Record Type",
+            "in": "path",
+            "newParameterName": "recordtype"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "title": "DELETE_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "description": "Deletes the subcontracting component details of a particular schedule line of an item in a purchase order using the purchase order number, item number, sequence number of the schedule line, reservation item number and record type provided.",
+      "openApiType": {
+        "path": "/A_POSubcontractingComponent(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',ScheduleLine='{ScheduleLine}',ReservationItem='{ReservationItem}',RecordType='{RecordType}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Purchasing Document Item",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          },
+          {
+            "name": "ReservationItem",
+            "description": "Reservation Item",
+            "in": "path",
+            "newParameterName": "reservationitem"
+          },
+          {
+            "name": "RecordType",
+            "description": "Reservation Record Type",
+            "in": "path",
+            "newParameterName": "recordtype"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "title": "PATCH_APOSubcontractingComponent_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__ScheduleLine__ScheduleLine__ReservationItem__ReservationItem__RecordType__RecordType__",
+      "description": "Updates the subcontracting component details of a particular schedule line of an item in a purchase order using the purchase order number, item number, sequence number of the schedule line, reservation item number and record type provided.",
+      "openApiType": {
+        "path": "/A_POSubcontractingComponent(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',ScheduleLine='{ScheduleLine}',ReservationItem='{ReservationItem}',RecordType='{RecordType}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Purchasing Document Item",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          },
+          {
+            "name": "ReservationItem",
+            "description": "Reservation Item",
+            "in": "path",
+            "newParameterName": "reservationitem"
+          },
+          {
+            "name": "RecordType",
+            "description": "Reservation Record Type",
+            "in": "path",
+            "newParameterName": "recordtype"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrder",
+      "title": "GET_APurchaseOrder",
+      "description": "Gets the header details of all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrder",
+      "title": "POST_APurchaseOrder",
+      "description": "Creates a new purchase order with the header and item details passed in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrder__PurchaseOrder__",
+      "title": "GET_APurchaseOrder__PurchaseOrder__",
+      "description": "Gets the header details such as supplier, company code, currency and so on of a purchase order using the purchase order number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder('{PurchaseOrder}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurchaseOrder__PurchaseOrder__",
+      "title": "DELETE_APurchaseOrder__PurchaseOrder__",
+      "description": "Deletes the purchase order details.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder('{PurchaseOrder}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurchaseOrder__PurchaseOrder__",
+      "title": "PATCH_APurchaseOrder__PurchaseOrder__",
+      "description": "Updates the header details of a purchase order using the purchase order number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder('{PurchaseOrder}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrder__PurchaseOrder___toPurchaseOrderItem",
+      "title": "GET_APurchaseOrder__PurchaseOrder___toPurchaseOrderItem",
+      "description": "Gets the item details such as material, plant, quantity so on of all the items in a purchase order using the purchase order number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder('{PurchaseOrder}')/to_PurchaseOrderItem",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrder__PurchaseOrder___toPurchaseOrderItem",
+      "title": "POST_APurchaseOrder__PurchaseOrder___toPurchaseOrderItem",
+      "description": "Adds an item to a purchase order using the purchase order number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" in the request body along with details like material, plant, quantity and so on.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder('{PurchaseOrder}')/to_PurchaseOrderItem",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrder__PurchaseOrder___toPurchaseOrderNote",
+      "title": "GET_APurchaseOrder__PurchaseOrder___toPurchaseOrderNote",
+      "description": "Gets all the header notes or texts of a purchase order using the purchase order number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrder('{PurchaseOrder}')/to_PurchaseOrderNote",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem",
+      "title": "GET_APurchaseOrderItem",
+      "description": "Gets the item details of all the items, in all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderItem",
+      "title": "POST_APurchaseOrderItem",
+      "description": "Adds an item with details like material, quantity, price unit, and so on to a purchase order using the purchase order number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "description": "Gets the item details such as material, plant, quantity and so on of an item in a purchase order using the purchase order number and item number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "title": "DELETE_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "description": "Deletes an item in a purchase order using the purchase order number and item number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "title": "PATCH_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__",
+      "description": "Updates the item details of an item in a purchase order, using the purchase order number, and item number provided. ",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrder",
+      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrder",
+      "description": "Gets the header details of an item in a purchase order using the purchase order number and item number provided. ",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrder",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
+      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
+      "description": "Gets the account assignment details of all the accounting lines of an item in a purchase order using the purchase order number and item number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_AccountAssignment",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
+      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toAccountAssignment",
+      "description": "Adds the account assignment details such as Cost center, GL account, WBS element and so on to an item in a purchase order using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_AccountAssignment",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
+      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
+      "description": "Gets all the item notes of an item in a purchase order using the purchase order number and item number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderItemNote",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
+      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderItemNote",
+      "description": "Adds or creates a note or text to an item in a purchase order using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\", in the request body along with details like text object id, language and texts to be added.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderItemNote",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
+      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
+      "description": "Gets the pricing details of all the conditions of an item in a purchase order using the purchase order number and item number provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderPricingElement",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
+      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toPurchaseOrderPricingElement",
+      "description": "Adds the pricing condition details such as condition type, condition value, Currency and so on to an item in a purchase order, using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_PurchaseOrderPricingElement",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
+      "title": "GET_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
+      "description": "Gets all the schedule lines of an item in a purchase order using the purchase order number and item number provided. ",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_ScheduleLine",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
+      "title": "POST_APurchaseOrderItem_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem___toScheduleLine",
+      "description": "Adds the schedule line details such as quantity, delivery date so on to an item in a purchase order, using the purchase order number and item number provided. It is mandatory to pass the purchase order number \"PurchasingDocument\" and item number \"PurchasingDocumentItem\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItem(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}')/to_ScheduleLine",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchase Order",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItemNote",
+      "title": "GET_APurchaseOrderItemNote",
+      "description": "Gets the item texts/notes of all the items, in all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItemNote",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderItemNote",
+      "title": "POST_APurchaseOrderItemNote",
+      "description": "Adds new text or note to a purchase order item for example item text, delivery text. It is mandatory to pass the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItemNote",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "title": "GET_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "description": "Gets the item note of a particular note type in a purchase order item using the purchase order number, item number, text ID that identifies the type of note and language key provided. If the item note is not  available in the requested language, then it returns the note in the language in which it was created.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItemNote(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',TextObjectType='{TextObjectType}',Language='{Language}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "TextObjectType",
+            "description": "Text ID",
+            "in": "path",
+            "newParameterName": "textobjecttype"
+          },
+          {
+            "name": "Language",
+            "description": "Language Key",
+            "in": "path",
+            "newParameterName": "language"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "title": "DELETE_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "description": "Deletes the item text or note of a particular text type in a purchase order item using the purchase order number, item number, text ID that identifies the type of text and language key provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItemNote(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',TextObjectType='{TextObjectType}',Language='{Language}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "TextObjectType",
+            "description": "Text ID",
+            "in": "path",
+            "newParameterName": "textobjecttype"
+          },
+          {
+            "name": "Language",
+            "description": "Language Key",
+            "in": "path",
+            "newParameterName": "language"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "title": "PATCH_APurchaseOrderItemNote_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__TextObjectType__TextObjectType__Language__Language__",
+      "description": "Updates the item text or note of a particular text type in a purchase order item using the purchase order number, item number, text ID that identifies the type of text and language key provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderItemNote(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',TextObjectType='{TextObjectType}',Language='{Language}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "TextObjectType",
+            "description": "Text ID",
+            "in": "path",
+            "newParameterName": "textobjecttype"
+          },
+          {
+            "name": "Language",
+            "description": "Language Key",
+            "in": "path",
+            "newParameterName": "language"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderNote",
+      "title": "GET_APurchaseOrderNote",
+      "description": "Gets the header texts or notes of all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderNote",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderNote",
+      "title": "POST_APurchaseOrderNote",
+      "description": "Adds new text types or note data to the purchase order for example header text, terms of delivery, so on using the purchase order number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderNote",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "title": "GET_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "description": "Gets the header note of a particular note type in a purchase order using the purchase order number, text ID that identifies the type of note and language key provided. If the header note is not available in the requested language, then it returns the note in the language in which it was created.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderNote(PurchaseOrder='{PurchaseOrder}',TextObjectType='{TextObjectType}',Language='{Language}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "TextObjectType",
+            "description": "Text ID",
+            "in": "path",
+            "newParameterName": "textobjecttype"
+          },
+          {
+            "name": "Language",
+            "description": "Language Key",
+            "in": "path",
+            "newParameterName": "language"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "title": "DELETE_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "description": "Deletes the header text or note of a particular text type in a purchase order using the purchase order number, text ID that identifies the type of text and language key provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderNote(PurchaseOrder='{PurchaseOrder}',TextObjectType='{TextObjectType}',Language='{Language}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "TextObjectType",
+            "description": "Text ID",
+            "in": "path",
+            "newParameterName": "textobjecttype"
+          },
+          {
+            "name": "Language",
+            "description": "Language Key",
+            "in": "path",
+            "newParameterName": "language"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "title": "PATCH_APurchaseOrderNote_PurchaseOrder__PurchaseOrder__TextObjectType__TextObjectType__Language__Language__",
+      "description": "Updates the header text or note of a particular text type in a purchase order using the purchase order number, text ID that identifies the type of text and language key provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderNote(PurchaseOrder='{PurchaseOrder}',TextObjectType='{TextObjectType}',Language='{Language}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase Order Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "TextObjectType",
+            "description": "Text ID",
+            "in": "path",
+            "newParameterName": "textobjecttype"
+          },
+          {
+            "name": "Language",
+            "description": "Language Key",
+            "in": "path",
+            "newParameterName": "language"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderScheduleLine",
+      "title": "GET_APurchaseOrderScheduleLine",
+      "description": "Gets the schedule line details of all the items, in all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderScheduleLine",
+      "title": "POST_APurchaseOrderScheduleLine",
+      "description": "Adds a new schedule line to an item in a purchase order. It is mandatory to provide the purchase order number \"PurchasingDocument\" and item number \"PurchasingDocumentItem\" in the request body. ",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "title": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "description": "Gets the schedule line details such as quantity, delivery date and so on of an item in a purchase order using the purchase order number, item number and schedule line number provided. ",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchasingDocument",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchasingdocument"
+          },
+          {
+            "name": "PurchasingDocumentItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchasingdocumentitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          },
+          {
+            "name": "$expand",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "in": "query",
+            "newParameterName": "expand"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "title": "DELETE_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "description": "Deletes a particular schedule line of an item in a purchase order using the purchase order number, item number and sequence number of the schedule line provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchasingDocument",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchasingdocument"
+          },
+          {
+            "name": "PurchasingDocumentItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchasingdocumentitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "title": "PATCH_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine__",
+      "description": "Updates the schedule line details of a particular schedule line of an item in a purchase order using the purchase order number, item number, and sequence number of the schedule line provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchasingDocument",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchasingdocument"
+          },
+          {
+            "name": "PurchasingDocumentItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchasingdocumentitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
+      "title": "GET_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
+      "description": "Gets all the subcontracting component details of a schedule line of an item in a purchase order using the purchase order number, item number, schedule line number, reservation number and record type provided.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')/to_SubcontractingComponent",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchasingDocument",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchasingdocument"
+          },
+          {
+            "name": "PurchasingDocumentItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchasingdocumentitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          },
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
+      "title": "POST_APurchaseOrderScheduleLine_PurchasingDocument__PurchasingDocument__PurchasingDocumentItem__PurchasingDocumentItem__ScheduleLine__ScheduleLine___toSubcontractingComponent",
+      "description": "Adds the subcontracting component details such as material, requirement date, quantity so on to a schedule line of an item in a  purchase order, using the purchase order number, item number and schedule line number provided. It is mandatory to pass the purchase order number \"PurchaseOrder\", item number \"PurchaseOrderItem\" and schedule line number \"ScheduleLine\" in the request body.",
+      "openApiType": {
+        "path": "/A_PurchaseOrderScheduleLine(PurchasingDocument='{PurchasingDocument}',PurchasingDocumentItem='{PurchasingDocumentItem}',ScheduleLine='{ScheduleLine}')/to_SubcontractingComponent",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          },
+          {
+            "name": "PurchasingDocument",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchasingdocument"
+          },
+          {
+            "name": "PurchasingDocumentItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchasingdocumentitem"
+          },
+          {
+            "name": "ScheduleLine",
+            "description": "Delivery Schedule Line Counter",
+            "in": "path",
+            "newParameterName": "scheduleline"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurOrdAccountAssignment",
+      "title": "GET_APurOrdAccountAssignment",
+      "description": "Gets the account assignment details of all the accounting lines of all the items, in all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurOrdAccountAssignment",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurOrdAccountAssignment",
+      "title": "POST_APurOrdAccountAssignment",
+      "description": "Adds a new accounting line to an item in a purchase order. It is mandatory to provide the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body. ",
+      "openApiType": {
+        "path": "/A_PurOrdAccountAssignment",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "title": "GET_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "description": "Gets the account assignment details of a particular accounting line of an item in a purchase order, such as GL acocunt, cost center and so on using the purchase order number, item number and serial number of the accounting line provided.",
+      "openApiType": {
+        "path": "/A_PurOrdAccountAssignment(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',AccountAssignmentNumber='{AccountAssignmentNumber}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "AccountAssignmentNumber",
+            "description": "Sequential Number of Account Assignment",
+            "in": "path",
+            "newParameterName": "accountassignmentnumber"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "title": "DELETE_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "description": "Deletes a particular accounting line of an item in a purchase order, using the purchase order number, item number and serial number of the accounting line provided.",
+      "openApiType": {
+        "path": "/A_PurOrdAccountAssignment(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',AccountAssignmentNumber='{AccountAssignmentNumber}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "AccountAssignmentNumber",
+            "description": "Sequential Number of Account Assignment",
+            "in": "path",
+            "newParameterName": "accountassignmentnumber"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "title": "PATCH_APurOrdAccountAssignment_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__AccountAssignmentNumber__AccountAssignmentNumber__",
+      "description": "Updates the account assignment details of a particular accounting line of an item in a purchase order, using the purchase order number, item number and serial number of the accounting line provided.",
+      "openApiType": {
+        "path": "/A_PurOrdAccountAssignment(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',AccountAssignmentNumber='{AccountAssignmentNumber}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "AccountAssignmentNumber",
+            "description": "Sequential Number of Account Assignment",
+            "in": "path",
+            "newParameterName": "accountassignmentnumber"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurOrdPricingElement",
+      "title": "GET_APurOrdPricingElement",
+      "description": "Gets the pricing details of all the condition lines of all the items, in all the purchase orders in the system. Note that if there are many purchase orders in the system, this operation might take a while.",
+      "openApiType": {
+        "path": "/A_PurOrdPricingElement",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$top",
+            "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+            "in": "query",
+            "newParameterName": "top"
+          },
+          {
+            "name": "$skip",
+            "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "skip"
+          },
+          {
+            "name": "$filter",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "in": "query",
+            "newParameterName": "filter"
+          },
+          {
+            "name": "$inlinecount",
+            "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+            "in": "query",
+            "newParameterName": "inlinecount"
+          },
+          {
+            "name": "$orderby",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "in": "query",
+            "newParameterName": "orderby"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST_APurOrdPricingElement",
+      "title": "POST_APurOrdPricingElement",
+      "description": "Adds a new condition line to an item in a purchase order. Condition details like condition value, currency, order price unit and so on can be added. It is mandatory to provide the purchase order number \"PurchaseOrder\" and item number \"PurchaseOrderItem\" in the request body. ",
+      "openApiType": {
+        "path": "/A_PurOrdPricingElement",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New entity"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "title": "GET_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "description": "Gets the pricing details of a particular condition line of an item in a purchase order, such as condition value, unit of measure so on using the purchase order number, item number, document condition number, document condition item number, condition sequence number and condition counter in pricing procedure of the condition line provided.",
+      "openApiType": {
+        "path": "/A_PurOrdPricingElement(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',PricingDocument='{PricingDocument}',PricingDocumentItem='{PricingDocumentItem}',PricingProcedureStep='{PricingProcedureStep}',PricingProcedureCounter='{PricingProcedureCounter}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "PricingDocument",
+            "description": "Number of the Document Condition",
+            "in": "path",
+            "newParameterName": "pricingdocument"
+          },
+          {
+            "name": "PricingDocumentItem",
+            "description": "Condition item number",
+            "in": "path",
+            "newParameterName": "pricingdocumentitem"
+          },
+          {
+            "name": "PricingProcedureStep",
+            "description": "Step Number",
+            "in": "path",
+            "newParameterName": "pricingprocedurestep"
+          },
+          {
+            "name": "PricingProcedureCounter",
+            "description": "Condition Counter",
+            "in": "path",
+            "newParameterName": "pricingprocedurecounter"
+          },
+          {
+            "name": "$select",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "in": "query",
+            "newParameterName": "select"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "DELETE_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "title": "DELETE_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "description": "Deletes the pricing details of a particular condition line of an item in a purchase order using the purchase order number, item number, document condition number, document condition item number, condition sequence number and condition counter in pricing procedure of the condition line provided.",
+      "openApiType": {
+        "path": "/A_PurOrdPricingElement(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',PricingDocument='{PricingDocument}',PricingDocumentItem='{PricingDocumentItem}',PricingProcedureStep='{PricingProcedureStep}',PricingProcedureCounter='{PricingProcedureCounter}')",
+        "method": "delete",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "PricingDocument",
+            "description": "Number of the Document Condition",
+            "in": "path",
+            "newParameterName": "pricingdocument"
+          },
+          {
+            "name": "PricingDocumentItem",
+            "description": "Condition item number",
+            "in": "path",
+            "newParameterName": "pricingdocumentitem"
+          },
+          {
+            "name": "PricingProcedureStep",
+            "description": "Step Number",
+            "in": "path",
+            "newParameterName": "pricingprocedurestep"
+          },
+          {
+            "name": "PricingProcedureCounter",
+            "description": "Condition Counter",
+            "in": "path",
+            "newParameterName": "pricingprocedurecounter"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "PATCH_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "title": "PATCH_APurOrdPricingElement_PurchaseOrder__PurchaseOrder__PurchaseOrderItem__PurchaseOrderItem__PricingDocument__PricingDocument__PricingDocumentItem__PricingDocumentItem__PricingProcedureStep__PricingProcedureStep__PricingProcedureCounter__PricingProcedureCounter__",
+      "description": "Updates the pricing details of a particular condition line of an item in a purchase order using the purchase order number, item number, document condition number, document condition item number, condition sequence number and condition counter in pricing procedure of the condition line provided.",
+      "openApiType": {
+        "path": "/A_PurOrdPricingElement(PurchaseOrder='{PurchaseOrder}',PurchaseOrderItem='{PurchaseOrderItem}',PricingDocument='{PricingDocument}',PricingDocumentItem='{PricingDocumentItem}',PricingProcedureStep='{PricingProcedureStep}',PricingProcedureCounter='{PricingProcedureCounter}')",
+        "method": "patch",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "New property values"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchasing Document Number",
+            "in": "path",
+            "newParameterName": "purchaseorder"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Item Number of Purchasing Document",
+            "in": "path",
+            "newParameterName": "purchaseorderitem"
+          },
+          {
+            "name": "PricingDocument",
+            "description": "Number of the Document Condition",
+            "in": "path",
+            "newParameterName": "pricingdocument"
+          },
+          {
+            "name": "PricingDocumentItem",
+            "description": "Condition item number",
+            "in": "path",
+            "newParameterName": "pricingdocumentitem"
+          },
+          {
+            "name": "PricingProcedureStep",
+            "description": "Step Number",
+            "in": "path",
+            "newParameterName": "pricingprocedurestep"
+          },
+          {
+            "name": "PricingProcedureCounter",
+            "description": "Condition Counter",
+            "in": "path",
+            "newParameterName": "pricingprocedurecounter"
+          }
+        ],
+        "requestBody": {
+          "contentType": "application/json"
+        }
+      }
+    },
+    {
+      "name": "GET_GetOutputBinaryData",
+      "title": "GET_GetOutputBinaryData",
+      "description": "Retrieves a specific purchase order from the system in PDF format, which shows how the purchase order looks after it has been output",
+      "openApiType": {
+        "path": "/GetOutputBinaryData",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Value needs to be enclosed in single quotes",
+            "in": "query",
+            "newParameterName": "purchaseorder"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "GET_GetPDF",
+      "title": "GET_GetPDF",
+      "description": "Retrieves a specific purchase order from the system in PDF format, which shows how the purchase order looks after it has been output",
+      "openApiType": {
+        "path": "/GetPDF",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Value needs to be enclosed in single quotes",
+            "in": "query",
+            "newParameterName": "purchaseorder"
+          }
+        ],
+        "requestBody": {}
+      }
+    },
+    {
+      "name": "POST__batch",
+      "title": "POST__batch",
+      "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+      "openApiType": {
+        "path": "/$batch",
+        "method": "post",
+        "parameters": [
+          {
+            "name": "body",
+            "description": "Batch request"
+          }
+        ],
+        "requestBody": {
+          "contentType": "multipart/mixed;boundary=request-separator"
+        }
+      }
+    }
+  ]
+}

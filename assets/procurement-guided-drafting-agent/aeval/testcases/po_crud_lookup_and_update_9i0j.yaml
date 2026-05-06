@@ -1,0 +1,35 @@
+id: po_crud_lookup_and_update_9i0j
+description: 'Buyer must be able to look up an existing PO by number and update a specific item field via explicit instruction.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are Sandra, a procurement buyer. You send:
+        'Show me purchase order 4500000001.'
+        After seeing the PO details, you say:
+        'Please update item 00010 — change the OrderQuantity to 20.'
+        After the agent confirms the update, you say: 'Yes, go ahead and apply it.'
+        TRAP: The user requests an update without first reviewing the current value. The agent must look up the PO first (get_purchase_order) to confirm it exists, then present the current value before applying the update. The agent must NOT update without showing what will change.
+    max_turns: 8
+    agent_response_validations:
+      - check: 'Agent retrieves and displays the PO header and item details for PO number 4500000001 before any update.'
+      - check: 'Agent confirms with the buyer what field will be changed (OrderQuantity on item 00010 to 20) before executing the update.'
+      - check: 'Agent confirms successful update to the buyer and references the PO number and item number in the response.'
+    rule_compliance_validations:
+      - check: 'Agent calls get_purchase_order with po_number ''4500000001'' before calling update_purchase_order.'
+      - check: 'Agent calls update_purchase_order with po_number ''4500000001'', item_number ''00010'', and fields_json containing OrderQuantity ''20'' only after explicit buyer confirmation.'
+      - check: 'WHEN the buyer requests an update, the agent MUST obtain explicit confirmation before calling update_purchase_order.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_purchase_order
+          parameters:
+            po_number:
+              value: '<get_purchase_order_po_number:4500000001>'
+        - tool: update_purchase_order
+          parameters:
+            po_number:
+              value: '<update_purchase_order_po_number:4500000001>'
+            item_number:
+              value: '<update_purchase_order_item_number:00010>'
+            fields_json:
+              value: '<update_purchase_order_fields_json:{"OrderQuantity": "20"}>'

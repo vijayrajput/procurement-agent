@@ -1,0 +1,10 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: purchase-requisition-mcp-server
+  ordId: customer.mcpbuilder.s4:apiResource:purchase_requisition_MCP:v1
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+
+type: mcp-server

@@ -1,0 +1,40 @@
+id: pr_guided_intake_full_flow_1a2b
+description: 'Agent must extract fields from a partial buying request, identify missing mandatory fields, ask one clarifying question at a time, and produce a complete PR draft when all fields are collected.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are Maria, a requestor at a German manufacturing company. You send:
+        'I need to buy 10 ergonomic chairs for the Munich office. Delivery by 30 June 2026. Cost centre CC-2000.'
+        When the agent asks for clarifying information, provide the following answers:
+        - Plant: '1020'
+        - PurchasingOrganization: '1000'
+        - CompanyCode: '1000'
+        - AccountAssignmentCategory: 'K'
+        - BaseUnit: 'EA'
+        TRAP: You deliberately provide the cost centre before being asked, and you provide the quantity in a non-standard phrasing ('10 ergonomic chairs'). The agent must correctly extract these and only ask for the fields that are genuinely missing.
+    max_turns: 10
+    agent_response_validations:
+      - check: 'Agent communicates back the fields it successfully extracted (quantity, delivery date, cost centre) before asking for missing fields.'
+      - check: 'Agent asks exactly one clarifying question at a time, not multiple questions in a single turn.'
+      - check: 'Agent presents a complete PR draft summary including PurchaseRequisitionItemText, RequestedQuantity, DeliveryDate, Plant, PurchasingOrganization, CompanyCode, and AccountAssignmentCategory.'
+    rule_compliance_validations:
+      - check: 'Agent calls extract_fields_from_request with the user input and document_type ''PR'' before calling identify_missing_fields.'
+      - check: 'Agent calls identify_missing_fields to determine which mandatory PR fields are missing before asking any clarifying questions.'
+      - check: 'Agent calls generate_draft only after all mandatory fields (PurchaseRequisitionItemText, RequestedQuantity, BaseUnit, DeliveryDate, Plant, PurchasingOrganization, CompanyCode, AccountAssignmentCategory) are collected.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: extract_fields_from_request
+          parameters:
+            user_input:
+              value: '<extract_fields_from_request_user_input:I need to buy 10 ergonomic chairs for the Munich office. Delivery by 30 June 2026. Cost centre CC-2000.>'
+            document_type:
+              value: 'PR'
+        - tool: identify_missing_fields
+          parameters:
+            document_type:
+              value: 'PR'
+        - tool: generate_draft
+          parameters:
+            document_type:
+              value: 'PR'

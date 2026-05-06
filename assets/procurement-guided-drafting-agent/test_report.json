@@ -1,0 +1,539 @@
+{
+  "summary": {
+    "total": 99,
+    "passed": 97,
+    "failed": 0,
+    "score": 97.98
+  },
+  "sections": [
+    {
+      "name": "Structure Tests",
+      "marker": "structure",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_agent_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_app_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_requirements_txt_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        }
+      ]
+    },
+    {
+      "name": "Server Tests",
+      "marker": "server",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_server_starts",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_agent_card_endpoint",
+          "outcome": "passed",
+          "duration": 0.0268
+        },
+        {
+          "name": "test_invoke_agent",
+          "outcome": "passed",
+          "duration": 0.428
+        }
+      ]
+    },
+    {
+      "name": "Agent Tests",
+      "marker": "agent_tests",
+      "total": 93,
+      "passed": 91,
+      "failed": 0,
+      "skipped": 2,
+      "score": 97.85,
+      "tests": [
+        {
+          "name": "test_get_model_name_returns_string",
+          "outcome": "passed",
+          "duration": 0.3819
+        },
+        {
+          "name": "test_get_temperature_returns_float",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_system_prompt_contains_key_phrases",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_system_prompt_contains_mandatory_fields",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_system_prompt_contains_no_hallucination_instruction",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_system_prompt_contains_write_restriction",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_agent_response_dataclass",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_agent_response_statuses",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_local_tools_list",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_sample_agent_init",
+          "outcome": "passed",
+          "duration": 3.0456
+        },
+        {
+          "name": "test_sample_agent_intake",
+          "outcome": "passed",
+          "duration": 0.011
+        },
+        {
+          "name": "test_sample_agent_stream_produces_response",
+          "outcome": "passed",
+          "duration": 0.4092
+        },
+        {
+          "name": "test_sample_agent_invoke_returns_response",
+          "outcome": "passed",
+          "duration": 0.1563
+        },
+        {
+          "name": "test_pr_draft_has_correct_structure",
+          "outcome": "passed",
+          "duration": 0.0011
+        },
+        {
+          "name": "test_pr_draft_header_fields",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_pr_draft_item_fields",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_pr_draft_account_assignment",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_po_draft_has_correct_structure",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_po_draft_header_fields",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_po_draft_item_has_schedule_line",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_summary_contains_key_info",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_unknown_document_type_returns_error",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_extract_laptops_berlin_end_of_month",
+          "outcome": "passed",
+          "duration": 0.0011
+        },
+        {
+          "name": "test_extract_quantity_with_units",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_extract_cost_centre",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_extract_end_of_year_date",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_extract_iso_date",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_po_document_type_uses_order_quantity",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_no_assumptions_for_missing_fields",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_all_pr_fields_present",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_partial_pr_fields",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_all_po_fields_present",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_empty_fields_returns_all_mandatory",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_unknown_document_type_returns_empty",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_read_action_not_blocked",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_write_action_blocked_without_confirmation",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_write_action_allowed_with_confirmation",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_delete_action_blocked_without_confirmation",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_update_action_blocked_without_confirmation",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_high_confidence_field_passes",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_low_confidence_field_fails",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_exactly_at_threshold_passes",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_clarification_limit_not_reached",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_clarification_limit_reached",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_clarification_limit_exceeded",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_e2e_guided_drafting_chairs_request",
+          "outcome": "skipped",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_e2e_pr_contains_key_fields",
+          "outcome": "skipped",
+          "duration": 0.0001
+        },
+        {
+          "name": "test_mock_tools_loaded_from_mcp_mock_json",
+          "outcome": "passed",
+          "duration": 0.0149
+        },
+        {
+          "name": "test_mock_tools_have_correct_names",
+          "outcome": "passed",
+          "duration": 0.0141
+        },
+        {
+          "name": "test_mock_tools_are_langchain_structured_tools",
+          "outcome": "passed",
+          "duration": 0.0137
+        },
+        {
+          "name": "test_get_mcp_tools_returns_tools_in_test_mode",
+          "outcome": "passed",
+          "duration": 0.0144
+        },
+        {
+          "name": "test_mock_tool_returns_mock_response",
+          "outcome": "passed",
+          "duration": 0.0155
+        },
+        {
+          "name": "test_missing_mock_file_returns_empty_list",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_invalid_mock_file_returns_empty_list",
+          "outcome": "passed",
+          "duration": 0.0017
+        },
+        {
+          "name": "test_list_purchase_orders",
+          "outcome": "passed",
+          "duration": 0.0029
+        },
+        {
+          "name": "test_get_purchase_order",
+          "outcome": "passed",
+          "duration": 0.0019
+        },
+        {
+          "name": "test_create_purchase_order",
+          "outcome": "passed",
+          "duration": 0.0019
+        },
+        {
+          "name": "test_update_purchase_order",
+          "outcome": "passed",
+          "duration": 0.0025
+        },
+        {
+          "name": "test_delete_purchase_order",
+          "outcome": "passed",
+          "duration": 0.0017
+        },
+        {
+          "name": "test_list_po_with_supplier_filter",
+          "outcome": "passed",
+          "duration": 0.0017
+        },
+        {
+          "name": "test_list_purchase_requisitions",
+          "outcome": "passed",
+          "duration": 0.0018
+        },
+        {
+          "name": "test_get_purchase_requisition",
+          "outcome": "passed",
+          "duration": 0.0018
+        },
+        {
+          "name": "test_create_purchase_requisition",
+          "outcome": "passed",
+          "duration": 0.0021
+        },
+        {
+          "name": "test_update_purchase_requisition",
+          "outcome": "passed",
+          "duration": 0.0019
+        },
+        {
+          "name": "test_delete_purchase_requisition",
+          "outcome": "passed",
+          "duration": 0.0017
+        },
+        {
+          "name": "test_list_pr_with_filters",
+          "outcome": "passed",
+          "duration": 0.0016
+        },
+        {
+          "name": "test_update_pr_item_quantity",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_update_pr_delivery_date",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_pr_cost_centre",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_supplier",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_delivery_date",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_unknown_field_returns_error",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_original_draft_not_mutated",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_update_pr_purchasing_org",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_pr_item_text",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_pr_base_unit",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_pr_account_category",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_pr_wbs_element",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_purchasing_org",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_currency",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_material",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_order_quantity",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_update_po_delivery_date_no_schedule_lines",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_update_po_net_price",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_update_po_gl_account",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_update_po_cost_center",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_session_state_defaults",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_mandatory_fields_pr",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_mandatory_fields_po",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_mandatory_fields_none",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_increment_clarification_attempt",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_is_max_attempts_reached",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_mandatory_fields_constants",
+          "outcome": "passed",
+          "duration": 0.0002
+        }
+      ],
+      "coverage": 85.02
+    }
+  ]
+}

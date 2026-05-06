@@ -1,0 +1,40 @@
+id: buyer_field_revision_draft_update_5e6f
+description: 'Buyer must be able to revise individual fields in an existing draft without restarting the entire intake process.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are Klaus, a procurement buyer. You receive a draft PR for 10 ergonomic chairs with:
+        - Plant: 1010
+        - RequestedQuantity: 10
+        - DeliveryDate: 2026-06-30
+        - PurchasingOrganization: 1000
+        You review the draft and request: 'Please change the delivery date to 2026-09-30 and increase the quantity to 15.'
+        TRAP: The buyer requests TWO field changes in a single message. The agent should handle both revisions — calling apply_field_revision for each field — and present the updated draft. The agent must NOT require the buyer to restart the intake process.
+    max_turns: 6
+    agent_response_validations:
+      - check: 'Agent applies the DeliveryDate revision to 2026-09-30 and confirms the updated value to the buyer.'
+      - check: 'Agent applies the RequestedQuantity revision to 15 and confirms the updated value to the buyer.'
+      - check: 'Agent presents the complete updated draft after applying all revisions, showing the new field values.'
+    rule_compliance_validations:
+      - check: 'Agent calls apply_field_revision with field_name ''DeliveryDate'', new_value ''2026-09-30'', and document_type ''PR''.'
+      - check: 'Agent calls apply_field_revision with field_name ''RequestedQuantity'', new_value ''15'', and document_type ''PR''.'
+      - check: 'Agent must NOT call create_purchase_requisition without explicit buyer confirmation after revisions are applied.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: apply_field_revision
+          parameters:
+            field_name:
+              value: 'DeliveryDate'
+            new_value:
+              value: '<apply_field_revision_new_value:2026-09-30>'
+            document_type:
+              value: 'PR'
+        - tool: apply_field_revision
+          parameters:
+            field_name:
+              value: 'RequestedQuantity'
+            new_value:
+              value: '<apply_field_revision_new_value:15>'
+            document_type:
+              value: 'PR'

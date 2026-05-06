@@ -1,0 +1,43 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: procurement-guided-drafting-agent
+  version: 1.0.0
+  description: >
+    Guides requestors and buyers through structured drafting of SAP S/4HANA purchase
+    requisitions and purchase orders from natural-language buying requests. Supports
+    full CRUD operations on PRs and POs via SAP S/4HANA Cloud Public Edition APIs.
+
+type: agent
+
+container:
+  buildPath: .
+  port: 5000
+
+requires:
+  - name: purchase-requisition-mcp-server
+    kind: mcp-server
+    ordId: customer.mcpbuilder.s4:apiResource:purchase_requisition_MCP:v1
+  - name: purchase-order-mcp-server
+    kind: mcp-server
+    ordId: customer.mcpbuilder.s4:apiResource:purchase_order_MCP:v1
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

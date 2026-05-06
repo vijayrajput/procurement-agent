@@ -1,0 +1,238 @@
+[
+  {
+    "name": "extract_fields_from_request",
+    "description": "Parse a natural-language buying request and extract PR or PO field values.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "user_input": {
+          "type": "string",
+          "description": "The free-text buying request from the user."
+        },
+        "document_type": {
+          "type": "string",
+          "description": "Either 'PR' (Purchase Requisition) or 'PO' (Purchase Order)."
+        }
+      },
+      "required": ["user_input", "document_type"]
+    }
+  },
+  {
+    "name": "identify_missing_fields",
+    "description": "Compare collected_fields against mandatory fields for the document type.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "collected_fields": {
+          "type": "object",
+          "description": "Dict of field names to their collected values."
+        },
+        "document_type": {
+          "type": "string",
+          "description": "Either 'PR' (Purchase Requisition) or 'PO' (Purchase Order)."
+        }
+      },
+      "required": ["collected_fields", "document_type"]
+    }
+  },
+  {
+    "name": "generate_draft",
+    "description": "Construct an API-ready draft object from collected fields.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "collected_fields": {
+          "type": "object",
+          "description": "Dict of field names to their collected values."
+        },
+        "document_type": {
+          "type": "string",
+          "description": "Either 'PR' (Purchase Requisition) or 'PO' (Purchase Order)."
+        }
+      },
+      "required": ["collected_fields", "document_type"]
+    }
+  },
+  {
+    "name": "apply_field_revision",
+    "description": "Apply a field-level revision to a PR or PO draft object.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "draft": {
+          "type": "object",
+          "description": "The current draft object (as returned by generate_draft)."
+        },
+        "field_name": {
+          "type": "string",
+          "description": "The S/4HANA field name to update."
+        },
+        "new_value": {
+          "type": "string",
+          "description": "The new value to set."
+        },
+        "document_type": {
+          "type": "string",
+          "description": "Either 'PR' or 'PO'."
+        }
+      },
+      "required": ["draft", "field_name", "new_value", "document_type"]
+    }
+  },
+  {
+    "name": "list_purchase_requisitions",
+    "description": "List purchase requisitions from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filters": {
+          "type": "string",
+          "description": "Optional OData $filter expression, e.g. \"PurchasingOrganization eq '1000'\"."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "get_purchase_requisition",
+    "description": "Get a single purchase requisition by number from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pr_number": {
+          "type": "string",
+          "description": "The purchase requisition number, e.g. '0010000001'."
+        }
+      },
+      "required": ["pr_number"]
+    }
+  },
+  {
+    "name": "create_purchase_requisition",
+    "description": "Create a purchase requisition in SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "draft_json": {
+          "type": "string",
+          "description": "JSON string of the PR draft object (as returned by generate_draft)."
+        }
+      },
+      "required": ["draft_json"]
+    }
+  },
+  {
+    "name": "update_purchase_requisition",
+    "description": "Update an item in a purchase requisition via SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pr_number": {
+          "type": "string",
+          "description": "The purchase requisition number."
+        },
+        "item_number": {
+          "type": "string",
+          "description": "The item number, e.g. '00010'."
+        },
+        "fields_json": {
+          "type": "string",
+          "description": "JSON string of fields to update, e.g. '{\"RequestedQuantity\": \"15\"}'."
+        }
+      },
+      "required": ["pr_number", "item_number", "fields_json"]
+    }
+  },
+  {
+    "name": "delete_purchase_requisition",
+    "description": "Delete (discard) a purchase requisition from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pr_number": {
+          "type": "string",
+          "description": "The purchase requisition number."
+        }
+      },
+      "required": ["pr_number"]
+    }
+  },
+  {
+    "name": "list_purchase_orders",
+    "description": "List purchase orders from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filters": {
+          "type": "string",
+          "description": "Optional OData $filter expression, e.g. \"Supplier eq 'SUPP-1001'\"."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "get_purchase_order",
+    "description": "Get a single purchase order by number from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "po_number": {
+          "type": "string",
+          "description": "The purchase order number, e.g. '4500000001'."
+        }
+      },
+      "required": ["po_number"]
+    }
+  },
+  {
+    "name": "create_purchase_order",
+    "description": "Create a purchase order in SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "draft_json": {
+          "type": "string",
+          "description": "JSON string of the PO draft object (as returned by generate_draft)."
+        }
+      },
+      "required": ["draft_json"]
+    }
+  },
+  {
+    "name": "update_purchase_order",
+    "description": "Update an item in a purchase order via SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "po_number": {
+          "type": "string",
+          "description": "The purchase order number."
+        },
+        "item_number": {
+          "type": "string",
+          "description": "The item number, e.g. '00010'."
+        },
+        "fields_json": {
+          "type": "string",
+          "description": "JSON string of fields to update, e.g. '{\"OrderQuantity\": \"15\"}'."
+        }
+      },
+      "required": ["po_number", "item_number", "fields_json"]
+    }
+  },
+  {
+    "name": "delete_purchase_order",
+    "description": "Delete a purchase order from SAP S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "po_number": {
+          "type": "string",
+          "description": "The purchase order number."
+        }
+      },
+      "required": ["po_number"]
+    }
+  }
+]
